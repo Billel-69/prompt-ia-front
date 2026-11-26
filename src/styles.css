@@ -1,1 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+@import 'primeicons/primeicons.css';
+
+:root {
+  --p-form-field-invalid-border-color: red;
+}
+
+input.p-inputtext.ng-invalid.ng-touched,
+textarea.p-textarea.ng-invalid.ng-touched {
+  border-color: var(--p-red-500, red) !important;
+}
+

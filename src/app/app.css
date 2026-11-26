@@ -1,0 +1,36 @@
+.header{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto auto;
+  grid-template-rows: 1fr;
+  align-items: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px black;
+  margin: 0px 0px 10px 0px;
+  padding: 10px 20px;
+}
+
+.search {
+  height: 75%;
+  justify-self: center;
+}
+
+.add-button{
+  justify-self: end;
+  margin: 20px 5px 5px 0 ;
+
+}
+
+.custom-autocomplete {
+  width: 250px !important;
+  min-width: 250px !important;
+}
+.logo{
+  width: 20%;
+  justify-self: start;
+}
+
+.registration{
+  width:15px;
+  height: 15px;
+  margin: 20px 0 0 0 ;
+}

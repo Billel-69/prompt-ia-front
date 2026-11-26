@@ -1,0 +1,141 @@
+
+<p-card [header]="prompt().titre" [style]="{ width: '360px' }">
+
+  <ng-template #header>
+    <img
+      alt="Card"
+      [src]=image()
+    />
+  </ng-template>
+
+  <p>
+    {{ prompt().description }}
+  </p>
+
+  <ng-template #footer>
+  {{prompt().date | date:'dd/MM/yyyy HH:mm'}}
+    <div class="flex gap-3 mt-1">
+
+      <p-toast />
+
+      <button
+        pButton
+        (click)="copierPrompt(prompt().description)"
+        severity="secondary">
+        Copier
+      </button>
+
+      <button pButton severity="primary">
+        Tester
+      </button>
+
+      <button
+        pButton
+        severity="secondary"
+        (click)="modifierPrompt(prompt())">
+        <svg data-p-icon="pencil"></svg>
+      </button>
+      @if(isLiked()){
+        <button pButton severity="primary" (click)="like()">
+          <svg data-p-icon="thumbs-up"></svg></button>
+      } @else {
+        <button pButton severity="secondary" (click)="like()">
+          <svg data-p-icon="thumbs-up"></svg></button>
+      }
+
+      @if(isDisliked()){
+        <button pButton (click)="disLike()" severity="primary">
+          <svg data-p-icon="thumbs-down"></svg>
+        </button>
+      } @else {
+        <button pButton (click)="disLike()" severity="secondary">
+          <svg data-p-icon="thumbs-down"></svg>
+        </button>
+      }
+
+      <button pButton (click)="deletePrompt()" severity="secondary">
+        <svg data-p-icon="trash"></svg>
+      </button>
+
+
+
+
+
+
+
+      <p-dialog
+        header="Modification du Prompt"
+        [(visible)]="visible"
+        [style]="{ width: '40rem' }">
+
+        <span class="p-text-secondary block mb-5">
+          Modifier votre prompt
+        </span>
+
+        <form
+          [formGroup]="modifyPromptForm"
+          (ngSubmit)="enregistrerModification()">
+
+          <div class="flex align-items-center gap-3 mb-3">
+            <label for="titre" class="font-semibold w-6rem">
+              Titre
+            </label>
+
+            <input
+              pInputText
+              id="titre"
+              formControlName="titre"
+              class="flex-auto"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="flex align-items-center gap-3 mb-5">
+            <label for="description" class="font-semibold w-6rem">
+              Description du prompt
+            </label>
+
+            <textarea
+              pTextarea
+              id="description"
+              formControlName="description"
+              autocomplete="off">
+            </textarea>
+          </div>
+
+          <div class="flex justify-between">
+
+            <div class="flex flex-wrap items-center gap-3">
+              <p-fileupload
+                #fu
+                mode="basic"
+                chooseLabel="Choose"
+                name="demo[]"
+                url="https://www.primefaces.org/cdn/api/upload.php"
+                accept="image/*"
+                [multiple]="true"
+                [maxFileSize]="1000000000"
+                (onSelect)="selectedFile($event)"
+              />
+            </div>
+
+          </div>
+
+          <div class="flex justify-content-end gap-2 mt-3">
+            <button
+              type="submit"
+              pButton
+              severity="primary">
+              Ajouter
+            </button>
+          </div>
+
+        </form>
+
+      </p-dialog>
+
+    </div>
+
+  </ng-template>
+
+</p-card>

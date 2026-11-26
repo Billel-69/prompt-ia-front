@@ -1,0 +1,6 @@
+<div class="container" >
+
+@for (prompt of listPrompt(); track prompt.id){
+    <app-prompt-card (reload)="ngOnInit()" [isLiked]="searchLike(prompt.id)" [isDisliked]="searchDislike(prompt.id)" [prompt]="prompt" class="prompt"></app-prompt-card>
+}
+</div>
